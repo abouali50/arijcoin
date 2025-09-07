@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regam Blockchain • RegamCoin (RGM)</title>
+  <meta name="description" content="Secure, fast, and eco-friendly blockchain with low fees. Explore Regam Blockchain and its native token RegamCoin (RGM)." />
+  <meta property="og:title" content="Regam Blockchain • RegamCoin (RGM)" />
+  <meta property="og:description" content="Secure, fast, and eco-friendly blockchain with low fees. Explore Regam Blockchain and its native token RegamCoin (RGM)." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a2a6a" />
+  <!-- Basic Content Security Policy for starter. Tighten further before production. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://rpc.* https://api.* https://mainnet.infura.io https://polygon-rpc.com https://api.mainnet-beta.solana.com; frame-ancestors 'none'">
+  <style>
+    :root {
+      --blue: #0a2a6a; /* Royal blue */
+      --blue-2: #132e83;
+      --gold: #d4af37; /* Gold */
+      --bg: #070b17; /* Deep navy */
+      --panel: #0f1730;
+      --muted: #a9b4cf;
+      --text: #e6e9f0;
+      --ok: #29b36b;
+      --bad: #e05050;
+      --warning: #f59e0b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-2: 24px;
+      --maxw: 1200px;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% -10%, #10245a 0%, rgba(16,36,90,0) 60%),
+                  radial-gradient(1200px 600px at 110% 10%, #0b1534 0%, rgba(11,21,52,0) 60%),
+                  var(--bg);
+      color: var(--text);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x: hidden;
+    }
+    a { color: var(--gold); text-decoration: none }
+    a:hover { text-decoration: underline }
+
+    /* Layout */
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: rgba(7,11,23,.6);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 }
+    .brand { display: flex; align-items: center; gap: 12px }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: conic-gradient(from 200deg at 50% 50%, #123075, #1c3c90 40%, #0a2a6a 70%, #123075);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), var(--shadow);
+    }
+    .logo svg { width: 28px; height: 28px }
+    .brand h1 { font-size: 18px; margin: 0 }
+    .navlinks { display: flex; align-items: center; gap: 18px }
+    .navlinks a { color: #dfe6ff }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      color: #fff; cursor: pointer; transition: transform .1s ease, box-shadow .2s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px) }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none }
+    .btn.gold { background: linear-gradient(180deg, #f3d372, #d4af37); color: #0a0f1f; border: none }
+    .btn.ghost { background: transparent }
+
+    /* Input styles */
+    .input-group { margin: 12px 0 }
+    .input-group label { display: block; margin-bottom: 6px; color: var(--text); font-weight: 500 }
+    .input-group input, .input-group select {
+      width: 100%; padding: 12px; border-radius: 10px; 
+      border: 1px solid rgba(255,255,255,.14); 
+      background: #0b1226; color: #fff;
+      font-size: 16px;
+    }
+    .input-group input:focus, .input-group select:focus {
+      outline: none; border-color: var(--gold);
+    }
+
+    /* Alert/Message styles */
+    .alert {
+      padding: 12px; border-radius: 8px; margin: 12px 0;
+      border-left: 4px solid;
+    }
+    .alert.success { background: rgba(41, 179, 107, 0.1); border-color: var(--ok); color: var(--ok) }
+    .alert.error { background: rgba(224, 80, 80, 0.1); border-color: var(--bad); color: var(--bad) }
+    .alert.warning { background: rgba(245, 158, 11, 0.1); border-color: var(--warning); color: var(--warning) }
+    .alert.info { background: rgba(10, 42, 106, 0.2); border-color: var(--blue); color: var(--text) }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%; border-top-color: var(--gold);
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg) } }
+
+    /* Hero */
+    .hero { padding: 80px 0 40px }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center }
+    .kicker { color: var(--gold); letter-spacing: .18em; font-size: 12px; text-transform: uppercase }
+    .hero h2 { font-size: clamp(28px, 5vw, 48px); line-height: 1.15; margin: 10px 0 14px }
+    .hero p { color: var(--muted); margin: 0 0 18px }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.09); border-radius: var(--radius-2);
+      padding: 18px; box-shadow: var(--shadow);
+    }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px }
+    .card { background: var(--panel); border: 1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding: 18px }
+    .card h3 { margin: 6px 0 6px; font-size: 18px }
+    .card p { margin: 0; color: #c9d3ef }
+
+    /* Tokenomics */
+    .tokenomics { padding: 60px 0 }
+    .section-title { font-size: 28px; margin: 0 0 10px }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+    .donut { width: 240px; height: 240px; border-radius: 50%;
+             background: conic-gradient(var(--gold) 0 20%, #7aa2ff 0 40%, #52d6a0 0 55%, #ff7a7a 0 70%, #b892ff 0 85%, #ffe18a 0 100%);
+             position: relative; margin: 8px auto }
+    .donut::after { content: ""; position: absolute; inset: 22px; background: var(--panel); border-radius: 50% }
+    .legend { display: grid; gap: 10px }
+    .legend .row { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px }
+    .dot { width: 14px; height: 14px; border-radius: 50% }
+
+    /* ICO */
+    .ico { padding: 60px 0 }
+    .grid-ico { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: #0a1228; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 12px; overflow: auto }
+    .status { font-weight: 600 }
+
+    /* Purchase section */
+    .purchase-section { margin-top: 20px; padding: 20px; background: rgba(255,255,255,.02); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.06) }
+    .purchase-section.hidden { display: none }
+
+    /* Resources, Team */
+    .resources, .team, .faq { padding: 60px 0 }
+    .timeline { border-left: 2px solid rgba(255,255,255,.12); padding-left: 14px }
+    .milestone { margin: 12px 0 }
+
+    footer { padding: 40px 0; color: #b5bfd8 }
+    .footgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px }
+
+    /* Responsive */
+    @media (max-width: 980px) { .hero-grid, .two, .grid-ico, .footgrid, .cards { grid-template-columns: 1fr; } .donut { margin: 20px 0 } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Simple RG monogram -->
+          <svg viewBox="0 0 64 64" role="img" aria-label="Regam logo">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe59a"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="28" fill="none" stroke="url(#g)" stroke-width="4"/>
+            <path d="M20 24a12 12 0 1 1 0 24" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M38 32h8v16" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1>Regam Blockchain</h1>
+      </div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#ico">ICO</a>
+        <a href="#resources">Resources</a>
+        <a href="#team">Team</a>
+        <a class="btn gold" href="#ico">Buy RGM</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Secure • Fast • Low fees</div>
+          <h2>Meet <span style="color:var(--gold)">RegamCoin (RGM)</span>, the heartbeat of Regam Blockchain</h2>
+          <p>Built for real-world use. High throughput, eco-friendly design, and a developer-first toolkit. All focused on simple, affordable transactions.</p>
+          <div class="cta">
+            <a class="btn gold" href="#ico">Buy RGM</a>
+            <a class="btn" href="#resources">Whitepaper</a>
+            <a class="btn ghost" href="#explorer" rel="noopener">Explore Blockchain</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px">Network status</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card">
+              <div class="status" id="netTPS">TPS: ~30,000+</div>
+              <small class="muted">Target throughput</small>
+            </div>
+            <div class="card">
+              <div class="status" id="netFees">Fees: near-zero</div>
+              <small class="muted">Average per transfer</small>
+            </div>
+          </div>
+          <p style="margin:12px 0 0; color:#c9d3ef">Live metrics wire in once your explorer API is ready. This block is API-ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="wrap">
+      <div class="cards">
+        <div class="card">
+          <h3>Security first</h3>
+          <p>Auditable code, multi-sig treasury, formal verifications for core contracts.</p>
+        </div>
+        <div class="card">
+          <h3>Scalability</h3>
+          <p>Architecture targets 30k+ TPS with parallel execution and lean data paths.</p>
+        </div>
+        <div class="card">
+          <h3>Eco-friendly</h3>
+          <p>Efficient consensus and lightweight nodes reduce power usage.</p>
+        </div>
+        <div class="card">
+          <h3>Low fees</h3>
+          <p>Optimized block packing and mempool rules keep costs near zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENOMICS -->
+    <section id="tokenomics" class="tokenomics">
+      <div class="wrap two">
+        <div>
+          <h3 class="section-title">RGM Tokenomics</h3>
+          <p>Total Supply: <strong id="totalSupply">1,000,000,000 RGM</strong></p>
+          <div class="donut" aria-hidden="true"></div>
+        </div>
+        <div class="legend">
+          <div class="row"><span class="dot" style="background:var(--gold)"></span><span>Public Sale</span><span>20%</span></div>
+          <div class="row"><span class="dot" style="background:#7aa2ff"></span><span>Liquidity & Market-Making</span><span>20%</span></div>
+          <div class="row"><span class="dot" style="background:#52d6a0"></span><span>Ecosystem & Grants</span><span>15%</span></div>
+          <div class="row"><span class="dot" style="background:#ff7a7a"></span><span>Team (4-year vest)</span><span>15%</span></div>
+          <div class="row"><span class="dot" style="background:#b892ff"></span><span>Treasury & Partnerships</span><span>15%</span></div>
+          <div class="row"><span class="dot" style="background:#ffe18a"></span><span>Community Airdrops & Rewards</span><span>15%</span></div>
+          <p style="margin:10px 0 0; color:#c9d3ef">Adjust values as needed. Vesting and cliffs should be enforced on-chain.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICO / IDO -->
+    <section id="ico" class="ico">
+      <div class="wrap grid-ico">
+        <div class="panel">
+          <h3 style="margin-top:0">Join the Sale</h3>
+          <p>Connect a wallet then follow the steps. This starter supports MetaMask for EVM and Phantom for Solana.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px">
+            <button class="btn gold" id="btnMetaMask">Connect MetaMask</button>
+            <button class="btn" id="btnPhantom">Connect Phantom</button>
+          </div>
+          <div class="card" style="margin-bottom:10px">
+            <div id="evmStatus">EVM: not connected</div>
+            <small class="muted">Network: <span id="evmChain">n/a</span> • Address: <span id="evmAddr">n/a</span></small>
+          </div>
+          <div class="card">
+            <div id="solStatus">Solana: not connected</div>
+            <small class="muted">Cluster: <span id="solCluster">mainnet</span> • Address: <span id="solAddr">n/a</span></small>
+          </div>
+
+          <!-- EVM Purchase Section -->
+          <div id="evmPurchase" class="purchase-section hidden">
+            <h4 style="margin:0 0 12px">Buy RGM with EVM (MetaMask)</h4>
+            <div class="input-group">
+              <label for="evmAmount">Amount (USDT)</label>
+              <input type="number" id="evmAmount" placeholder="100" min="1" step="0.01">
+            </div>
+            <div class="input-group">
+              <label for="evmNetwork">Network</label>
+              <select id="evmNetwork">
+                <option value="0x1">Ethereum Mainnet</option>
+                <option value="0x89" selected>Polygon Mainnet</option>
+                <option value="0xa" disabled>Optimism (coming soon)</option>
+              </select>
+            </div>
+            <button class="btn gold" id="btnBuyEVM" disabled>
+              <span id="evmBuyText">Buy RGM</span>
+              <div class="spinner" id="evmSpinner" style="display:none"></div>
+            </button>
+            <div id="evmMessages"></div>
+          </div>
+
+          <!-- Solana Purchase Section -->
+          <div id="solPurchase" class="purchase-section hidden">
+            <h4 style="margin:0 0 12px">Buy RGM with Solana (Phantom)</h4>
+            <div class="input-group">
+              <label for="solAmount">Amount (USDC)</label>
+              <input type="number" id="solAmount" placeholder="100" min="1" step="0.01">
+            </div>
+            <div class="input-group">
+              <label for="solNetwork">Network</label>
+              <select id="solNetwork">
+                <option value="mainnet-beta" selected>Mainnet Beta</option>
+                <option value="devnet">Devnet (testing)</option>
+              </select>
+            </div>
+            <button class="btn gold" id="btnBuySol" disabled>
+              <span id="solBuyText">Buy RGM</span>
+              <div class="spinner" id="solSpinner" style="display:none"></div>
+            </button>
+            <div id="solMessages"></div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <h4 style="margin:0 0 8px">Contract Information</h4>
+            <p style="margin:0 0 8px; font-size:14px">
+              <strong>EVM Crowdsale:</strong> <code id="evmContractAddr">0x1234...ABCD</code><br>
+              <strong>Solana Program:</strong> <code id="solProgramAddr">RGM1234...ABCD</code>
+            </p>
+            <p style="margin:0; color:#c9d3ef; font-size:12px">⚠️ These are example addresses. Replace with your actual deployed contracts.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3 style="margin-top:0">How to Participate</h3>
+            <div class="kbd" aria-label="Steps">
+<pre><code>1. Install a wallet
+   • EVM: MetaMask
+   • Solana: Phantom
+
+2. Fund your wallet
+   • EVM: ETH/USDT/USDC depending on the sale contract
+   • Solana: SOL/USDC
+
+3. Connect wallet on this page
+
+4. Set amount & confirm in wallet
+
+5. Claim RGM after the sale closes
+</code></pre>
+            </div>
+            <p style="margin:12px 0 0; color:#c9d3ef">Always verify you are on the correct domain with HTTPS.
+              Never share seed phrases. Use hardware wallets for large amounts.</p>
+          </div>
+
+          <div class="panel" style="margin-top:12px">
+            <h3 style="margin-top:0">Security checklist</h3>
+            <ul style="margin:0 0 4px 18px">
+              <li>Force HTTPS and HSTS at the CDN</li>
+              <li>Use a separate signer for treasury and a multi-sig</li>
+              <li>Apply rate limits and WAF at the edge</li>
+              <li>Run independent smart contract audits</li>
+              <li>Keep private keys off servers, use HSMs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="resources">
+      <div class="wrap">
+        <h3 class="section-title">Resources</h3>
+        <div class="timeline">
+          <div class="milestone"><strong>Q3 2025</strong> • Testnet incentives and explorer beta</div>
+          <div class="milestone"><strong>Q4 2025</strong> • Mainnet launch with RGM transfers and core SDKs</div>
+          <div class="milestone"><strong>Q1 2026</strong> • DeFi primitives and grants program</div>
+        </div>
+        <div class="cards" style="margin-top:14px">
+          <div class="card">
+            <h3>Whitepaper</h3>
+            <p>Download the latest PDF. Include protocol, tokenomics, roadmap, and risks.</p>
+            <a class="btn" href="#" aria-disabled="true">Download (soon)</a>
+          </div>
+          <div class="card">
+            <h3>Docs & SDKs</h3>
+            <p>Get started building on Regam. REST and RPC references, examples, and templates.</p>
+            <a class="btn" href="#" aria-disabled="true">Open Docs</a>
+          </div>
+          <div class="card">
+            <h3>Block Explorer</h3>
+            <p>Follow transactions and network metrics.</p>
+            <a class="btn" href="#explorer" aria-disabled="true">Open Explorer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM & COMMUNITY -->
+    <section id="team" class="team">
+      <div class="wrap two">
+        <div>
+          <h3 class="section-title">Team</h3>
+          <div class="cards">
+            <div class="card"><h3>Aziz Regam</h3><p>Founder & Product</p></div>
+            <div class="card"><h3>Core Devs</h3><p>Protocol and tooling</p></div>
+            <div class="card"><h3>Research</h3><p>Security and verification</p></div>
+            <div class="card"><h3>Community</h3><p>Ambassadors and support</p></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="section-title">Join the community</h3>
+          <p>Follow updates, join discussions, and get early access.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn gold" href="#" rel="noopener">Telegram</a>
+            <a class="btn" href="#" rel="noopener">Twitter / X</a>
+            <a class="btn" href="#" rel="noopener">GitHub</a>
+            <a class="btn" href="#" rel="noopener">Discord</a>
+          </div>
+          <form id="newsletter" class="panel" style="margin-top:12px">
+            <label for="email" style="display:block">Newsletter</label>
+            <div style="display:flex; gap:8px; margin-top:6px">
+              <input id="email" name="email" type="email" placeholder="you@example.com" required
+                     style="flex:1; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:#0b1226; color:#fff" />
+              <button class="btn" type="submit">Subscribe</button>
+            </div>
+            <small id="subMsg" class="muted"></small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footgrid">
+      <div>
+        <strong>Regam Blockchain</strong>
+        <p style="margin:6px 0 0">© <span id="year"></span> Regam. All rights reserved.</p>
+      </div>
+      <div>
+        <p><a href="#" rel="noopener">Terms</a></p>
+        <p><a href="#" rel="noopener">Privacy</a></p>
+      </div>
+      <div>
+        <p style="margin:0">This is not financial advice. Digital assets are risky. Do your own research.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.78.8/lib/index.iife.min.js"></script>
+
+  <script>
+    // Helper: safe text setter
+    const $ = (sel) => document.querySelector(sel)
+    
+    // Contract Configuration - REPLACE WITH YOUR ACTUAL DEPLOYED CONTRACTS
+    const CONTRACTS = {
+      EVM: {
+        // Example ERC-20 Crowdsale Contract Address (replace with yours)
+        CROWDSALE_ADDRESS: '0x1234567890123456789012345678901234567890',
+        // Example USDT contract addresses for different networks
+        USDT_ADDRESSES: {
+          '0x1': '0xdAC17F958D2ee523a2206206994597C13D831ec7', // Ethereum
+          '0x89': '0xc2132D05D31c914a87C6611C10748AEb04B58e8F', // Polygon
+        },
+        // Sample Crowdsale ABI - replace with your actual ABI
+        CROWDSALE_ABI: [
+          {
+            "inputs": [{"name": "_amount", "type": "uint256"}],
+            "name": "buyTokens",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+          },
+          {
+            "inputs": [],
+            "name": "rate",
+            "outputs": [{"name": "", "type": "uint256"}],
+            "stateMutability": "view",
+            "type": "function"
+          }
+        ],
+        // Sample ERC-20 ABI for approvals
+        ERC20_ABI: [
+          {
+            "inputs": [{"name": "spender", "type": "address"}, {"name": "amount", "type": "uint256"}],
+            "name": "approve",
+            "outputs": [{"name": "", "type": "bool"}],
+            "stateMutability": "nonpayable",
+            "type": "function"
+          },
+          {
+            "inputs": [{"name": "owner", "type": "address"}, {"name": "spender", "type": "address"}],
+            "name": "allowance",
+            "outputs": [{"name": "", "type": "uint256"}],
+            "stateMutability": "view",
+            "type": "function"
+          }
+        ]
+      },
+      SOLANA: {
+        // Example Solana Program ID (replace with yours)
+        PROGRAM_ID: 'RGM1234567890123456789012345678901234567890',
+        // Example USDC mint address
+        USDC_MINT: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
+      }
+    }
+
+    // Global state
+    let evmProvider = null
+    let evmSigner = null
+    let evmAddress = null
+    let solanaProvider = null
+    let solanaAddress = null
+
+    // Year
+    $('#year').textContent = new Date().getFullYear()
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1)
+        const el = document.getElementById(id)
+        if (el) {
+          e.preventDefault()
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      })
+    })
+
+    // Newsletter demo storage (replace with your backend)
+    const form = document.getElementById('newsletter')
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      const email = (new FormData(form)).get('email')
+      try {
+        // simple validation
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email')
+        const list = JSON.parse(localStorage.getItem('rgm_subs') || '[]')
+        list.push({ email, at: Date.now() })
+        localStorage.setItem('rgm_subs', JSON.stringify(list))
+        document.getElementById('subMsg').textContent = 'Thanks. You are on the list.'
+        form.reset()
+      } catch (err) {
+        document.getElementById('subMsg').textContent = 'Please enter a valid email.'
+      }
+    })
+
+    // Utility Functions
+    function showMessage(containerId, message, type = 'info') {
+      const container = document.getElementById(containerId)
+      const alert = document.createElement('div')
+      alert.className = `alert ${type}`
+      alert.textContent = message
+      container.appendChild(alert)
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (alert.parentNode) alert.parentNode.removeChild(alert)
+      }, 5000)
+    }
+
+    function clearMessages(containerId) {
+      document.getElementById(containerId).innerHTML = ''
+    }
+
+    function setLoadingState(buttonId, spinnerId, textId, loading, originalText = 'Buy RGM') {
+      const btn = document.getElementById(buttonId)
+      const spinner = document.getElementById(spinnerId)
+      const text = document.getElementById(textId)
+      
+      btn.disabled = loading
+      spinner.style.display = loading ? 'block' : 'none'
+      text.textContent = loading ? 'Processing...' : originalText
+    }
+
+    // ===== EVM / MetaMask Integration =====
+    const btnMM = document.getElementById('btnMetaMask')
+    btnMM.addEventListener('click', async () => {
+      const status = document.getElementById('evmStatus')
+      const addrEl = document.getElementById('evmAddr')
+      const chainEl = document.getElementById('evmChain')
+      const purchaseSection = document.getElementById('evmPurchase')
+      const buyBtn = document.getElementById('btnBuyEVM')
+      
+      try {
+        if (!window.ethereum) {
+          status.textContent = 'EVM: MetaMask not found, install it first'
+          status.style.color = 'var(--bad)'
+          window.open('https://metamask.io', '_blank', 'noopener')
+          return
+        }
+
+        // Connect to MetaMask
+        await window.ethereum.request({ method: 'eth_requestAccounts' })
+        evmProvider = new ethers.providers.Web3Provider(window.ethereum)
+        evmSigner = evmProvider.getSigner()
+        evmAddress = await evmSigner.getAddress()
+        
+        const network = await evmProvider.getNetwork()
+        const chainId = '0x' + network.chainId.toString(16)
+        
+        status.textContent = 'EVM: connected'
+        status.style.color = 'var(--ok)'
+        addrEl.textContent = `${evmAddress.slice(0, 6)}...${evmAddress.slice(-4)}`
+        chainEl.textContent = `${network.name} (${chainId})`
+        
+        // Show purchase section and enable buy button
+        purchaseSection.classList.remove('hidden')
+        buyBtn.disabled = false
+
+        // Update contract address display
+        document.getElementById('evmContractAddr').textContent = 
+          `${CONTRACTS.EVM.CROWDSALE_ADDRESS.slice(0, 6)}...${CONTRACTS.EVM.CROWDSALE_ADDRESS.slice(-4)}`
+
+        // Listen for account changes
+        window.ethereum.on('accountsChanged', async (accounts) => {
+          if (accounts.length === 0) {
+            status.textContent = 'EVM: disconnected'
+            status.style.color = 'var(--muted)'
+            purchaseSection.classList.add('hidden')
+            buyBtn.disabled = true
+          } else {
+            evmAddress = accounts[0]
+            addrEl.textContent = `${evmAddress.slice(0, 6)}...${evmAddress.slice(-4)}`
+          }
+        })
+
+        // Listen for network changes
+        window.ethereum.on('chainChanged', (chainId) => {
+          window.location.reload() // Simple approach - reload page on network change
+        })
+
+      } catch (err) {
+        console.error('MetaMask connection error:', err)
+        status.textContent = 'EVM: connection denied or failed'
+        status.style.color = 'var(--bad)'
+        showMessage('evmMessages', `Connection failed: ${err.message}`, 'error')
+      }
+    })
+
+    // EVM Purchase Function
+    document.getElementById('btnBuyEVM').addEventListener('click', async () => {
+      const amount = document.getElementById('evmAmount').value
+      const selectedNetwork = document.getElementById('evmNetwork').value
+      
+      if (!amount || parseFloat(amount) <= 0) {
+        showMessage('evmMessages', 'Please enter a valid amount', 'warning')
+        return
+      }
+
+      clearMessages('evmMessages')
+      setLoadingState('btnBuyEVM', 'evmSpinner', 'evmBuyText', true)
+
+      try {
+        // Check if we're on the correct network
+        const network = await evmProvider.getNetwork()
+        const currentChain = '0x' + network.chainId.toString(16)
+        
+        if (currentChain !== selectedNetwork) {
+          // Try to switch networks
+          try {
+            await window.ethereum.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: selectedNetwork }],
+            })
+            showMessage('evmMessages', 'Network switched successfully', 'success')
+          } catch (switchError) {
+            throw new Error(`Please switch to the correct network manually`)
+          }
+        }
+
+        const usdtAddress = CONTRACTS.EVM.USDT_ADDRESSES[selectedNetwork]
+        if (!usdtAddress) {
+          throw new Error('USDT not supported on this network')
+        }
+
+        // Convert amount to proper decimals (USDT typically has 6 decimals)
+        const decimals = selectedNetwork === '0x1' ? 6 : 6 // Ethereum and Polygon USDT both have 6 decimals
+        const amountWei = ethers.utils.parseUnits(amount, decimals)
+
+        // Create contract instances
+        const usdtContract = new ethers.Contract(usdtAddress, CONTRACTS.EVM.ERC20_ABI, evmSigner)
+        const crowdsaleContract = new ethers.Contract(CONTRACTS.EVM.CROWDSALE_ADDRESS, CONTRACTS.EVM.CROWDSALE_ABI, evmSigner)
+
+        showMessage('evmMessages', 'Checking allowance...', 'info')
+
+        // Check current allowance
+        const currentAllowance = await usdtContract.allowance(evmAddress, CONTRACTS.EVM.CROWDSALE_ADDRESS)
+        
+        if (currentAllowance.lt(amountWei)) {
+          showMessage('evmMessages', 'Approving USDT spend...', 'info')
+          // Need to approve first
+          const approveTx = await usdtContract.approve(CONTRACTS.EVM.CROWDSALE_ADDRESS, amountWei)
+          await approveTx.wait()
+          showMessage('evmMessages', 'USDT approval confirmed', 'success')
+        }
+
+        showMessage('evmMessages', 'Initiating token purchase...', 'info')
+
+        // Call the crowdsale contract
+        const buyTx = await crowdsaleContract.buyTokens(amountWei)
+        showMessage('evmMessages', `Transaction submitted: ${buyTx.hash}`, 'info')
+
+        // Wait for confirmation
+        const receipt = await buyTx.wait()
+        showMessage('evmMessages', `✅ Purchase successful! Transaction: ${receipt.transactionHash}`, 'success')
+        
+        // Clear form
+        document.getElementById('evmAmount').value = ''
+
+      } catch (err) {
+        console.error('EVM purchase error:', err)
+        let errorMsg = 'Purchase failed'
+        
+        if (err.code === 4001) {
+          errorMsg = 'Transaction rejected by user'
+        } else if (err.code === -32603) {
+          errorMsg = 'Transaction failed - check your balance and try again'
+        } else if (err.message) {
+          errorMsg = err.message
+        }
+        
+        showMessage('evmMessages', errorMsg, 'error')
+      } finally {
+        setLoadingState('btnBuyEVM', 'evmSpinner', 'evmBuyText', false)
+      }
+    })
+
+    // ===== Solana / Phantom Integration =====
+    const btnPH = document.getElementById('btnPhantom')
+    btnPH.addEventListener('click', async () => {
+      const status = document.getElementById('solStatus')
+      const addrEl = document.getElementById('solAddr')
+      const purchaseSection = document.getElementById('solPurchase')
+      const buyBtn = document.getElementById('btnBuySol')
+      
+      try {
+        const provider = window?.solana
+        if (!provider || !provider.isPhantom) {
+          status.textContent = 'Solana: Phantom not found, install it first'
+          status.style.color = 'var(--bad)'
+          window.open('https://phantom.app', '_blank', 'noopener')
+          return
+        }
+
+        const resp = await provider.connect({ onlyIfTrusted: false })
+        solanaProvider = provider
+        solanaAddress = resp.publicKey.toString()
+        
+        status.textContent = 'Solana: connected'
+        status.style.color = 'var(--ok)'
+        addrEl.textContent = `${solanaAddress.slice(0, 6)}...${solanaAddress.slice(-4)}`
+
+        // Show purchase section and enable buy button
+        purchaseSection.classList.remove('hidden')
+        buyBtn.disabled = false
+
+        // Update program address display
+        document.getElementById('solProgramAddr').textContent = 
+          `${CONTRACTS.SOLANA.PROGRAM_ID.slice(0, 6)}...${CONTRACTS.SOLANA.PROGRAM_ID.slice(-4)}`
+
+        // Listen for account changes
+        provider.on('accountChanged', (publicKey) => {
+          if (publicKey) {
+            solanaAddress = publicKey.toString()
+            addrEl.textContent = `${solanaAddress.slice(0, 6)}...${solanaAddress.slice(-4)}`
+          } else {
+            status.textContent = 'Solana: disconnected'
+            status.style.color = 'var(--muted)'
+            purchaseSection.classList.add('hidden')
+            buyBtn.disabled = true
+          }
+        })
+
+      } catch (err) {
+        console.error('Phantom connection error:', err)
+        status.textContent = 'Solana: connection denied or failed'
+        status.style.color = 'var(--bad)'
+        showMessage('solMessages', `Connection failed: ${err.message}`, 'error')
+      }
+    })
+
+    // Solana Purchase Function
+    document.getElementById('btnBuySol').addEventListener('click', async () => {
+      const amount = document.getElementById('solAmount').value
+      const selectedNetwork = document.getElementById('solNetwork').value
+      
+      if (!amount || parseFloat(amount) <= 0) {
+        showMessage('solMessages', 'Please enter a valid amount', 'warning')
+        return
+      }
+
+      clearMessages('solMessages')
+      setLoadingState('btnBuySol', 'solSpinner', 'solBuyText', true)
+
+      try {
+        // Create connection to Solana
+        const endpoint = selectedNetwork === 'mainnet-beta' 
+          ? 'https://api.mainnet-beta.solana.com'
+          : 'https://api.devnet.solana.com'
+        
+        const connection = new solanaWeb3.Connection(endpoint, 'confirmed')
+        
+        showMessage('solMessages', 'Creating transaction...', 'info')
+
+        // Convert amount to lamports (USDC has 6 decimals)
+        const amountLamports = parseFloat(amount) * Math.pow(10, 6)
+
+        // Create a sample transaction (replace with your actual program instructions)
+        const transaction = new solanaWeb3.Transaction()
+        
+        // Example: Transfer SOL to a treasury address (replace with your program instruction)
+        const treasuryPubkey = new solanaWeb3.PublicKey('11111111111111111111111111111112') // System program as example
+        
+        // Add your program instruction here
+        // This is just a placeholder - you'll need to create the actual instruction for your program
+        const instruction = solanaWeb3.SystemProgram.transfer({
+          fromPubkey: new solanaWeb3.PublicKey(solanaAddress),
+          toPubkey: treasuryPubkey,
+          lamports: solanaWeb3.LAMPORTS_PER_SOL * 0.001, // Small amount as example
+        })
+        
+        transaction.add(instruction)
+
+        // Get recent blockhash
+        const { blockhash } = await connection.getRecentBlockhash()
+        transaction.recentBlockhash = blockhash
+        transaction.feePayer = new solanaWeb3.PublicKey(solanaAddress)
+
+        showMessage('solMessages', 'Requesting signature...', 'info')
+
+        // Sign and send transaction
+        const signedTransaction = await solanaProvider.signTransaction(transaction)
+        const txid = await connection.sendRawTransaction(signedTransaction.serialize())
+        
+        showMessage('solMessages', `Transaction submitted: ${txid}`, 'info')
+
+        // Wait for confirmation
+        await connection.confirmTransaction(txid, 'confirmed')
+        showMessage('solMessages', `✅ Purchase successful! Transaction: ${txid}`, 'success')
+        
+        // Clear form
+        document.getElementById('solAmount').value = ''
+
+      } catch (err) {
+        console.error('Solana purchase error:', err)
+        let errorMsg = 'Purchase failed'
+        
+        if (err.message?.includes('User rejected')) {
+          errorMsg = 'Transaction rejected by user'
+        } else if (err.message) {
+          errorMsg = err.message
+        }
+        
+        showMessage('solMessages', errorMsg, 'error')
+      } finally {
+        setLoadingState('btnBuySol', 'solSpinner', 'solBuyText', false)
+      }
+    })
+
+    // ===== Development Notes =====
+    console.log(`
+🚀 REGAM STARTER SITE ENHANCED
+    
+📋 TODO for Production:
+1. Replace CONTRACTS object with your actual deployed contract addresses
+2. Update ABIs with your actual contract ABIs
+3. Implement actual Solana program instructions
+4. Add proper error handling and user feedback
+5. Implement proper token claiming mechanism
+6. Add transaction history and user dashboard
+7. Implement proper rate limiting and security measures
+8. Add comprehensive testing
+
+🔧 Contract Integration:
+- EVM: Update CROWDSALE_ADDRESS and CROWDSALE_ABI
+- Solana: Update PROGRAM_ID and implement program instructions
+- Test on testnets first before mainnet deployment
+
+⚠️  Security Reminders:
+- Never expose private keys
+- Always use HTTPS
+- Implement proper CORS policies
+- Add rate limiting
+- Use multi-sig for treasury operations
+- Conduct thorough smart contract audits
+    `)
+  </script>
+</body>
+</html>
